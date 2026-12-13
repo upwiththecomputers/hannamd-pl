@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "@/lib/i18n";
+import { getContent } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { hero } = await getContent(Astro.props.locale);
+---
+
+<div class="flex items-center justify-center px-4 sm:px-8 py-10 md:py-16">
+  <div class="w-full max-w-6xl">
+    <section
+      class="flex w-full flex-col md:flex-row rounded-lg border border-mist-500/30 items-stretch bg-[url('/tile.png')] bg-repeat-round overflow-hidden"
+    >
+      <div class="flex flex-col justify-between p-8 md:p-[4vw] md:w-1/2 order-2 md:order-1">
+        <div class="mb-8 md:mb-16">
+          <h1
+            class="font-heading italic text-4xl/tight sm:text-5xl/tight md:text-6xl/tight lg:text-[5.5rem]/tight tracking-tight font-semibold text-mist-200 animate-reveal-up"
+            style="animation-delay: 100ms"
+          >
+            {hero.heading}
+          </h1>
+        </div>
+
+        <p
+          class="text-lg/8 sm:text-xl/9 md:text-2xl/10 mb-8 md:mb-12 font-sans font-extralight text-foreground/80 animate-reveal-up"
+          style="animation-delay: 350ms"
+        >
+          {hero.subheading}
+        </p>
+
+        <div class="animate-reveal-up" style="animation-delay: 600ms">
+          <a
+            href="#work"
+            class="inline-flex items-center justify-center rounded-full border border-mist-500/50 text-mist-200 hover:bg-mist-500/10 px-8 py-3 text-base md:text-lg font-sans font-light transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {hero.cta}
+          </a>
+        </div>
+      </div>
+
+      {
+        hero.image && (
+          <div class="order-1 md:order-2 md:w-1/2 animate-reveal-up" style="animation-delay: 200ms">
+            <div class="relative aspect-square w-full">
+              <Image
+                src={hero.image}
+                alt={hero.imageAlt ?? "Hanna Mikulska-Delgaldo"}
+                widths={[480, 768, 1200]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="eager"
+                fetchpriority="high"
+                class="absolute inset-0 size-full rounded-none md:rounded-r-lg object-cover mix-blend-lighten"
+              />
+            </div>
+          </div>
+        )
+      }
+    </section>
+  </div>
+</div>

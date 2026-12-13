@@ -1,0 +1,38 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { getContent, pad, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { skills } = await getContent(Astro.props.locale);
+---
+
+<section class="reveal px-4 sm:px-8 py-16 md:py-24 border-t border-mist-500/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-16">
+      <SectionLabel>{skills.subtitle}</SectionLabel>
+      <h2 class="font-heading text-5xl md:text-6xl font-semibold tracking-tight text-mist-200">
+        {skills.title}
+      </h2>
+    </div>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {
+        skills.items.map((item, i) => (
+          <li class="group relative p-6 md:p-8 border border-mist-500/15 hover:border-mist-500/40 bg-white/[0.02] hover:bg-white/[0.04] transition-all duration-300">
+            <div
+              class="absolute top-4 right-6 font-heading italic font-bold text-6xl md:text-7xl leading-none select-none text-mist-500/8 group-hover:text-mist-500/14 transition-colors"
+              aria-hidden="true"
+            >
+              {pad(i)}
+            </div>
+            <div class="w-6 h-0.5 bg-mist-500/50 mb-6 group-hover:w-10 group-hover:bg-mist-500 transition-all duration-300" />
+            <h3 class="font-heading text-xl md:text-2xl font-semibold text-mist-200 mb-3 leading-tight">{item.title}</h3>
+            <p class="font-sans font-light text-sm md:text-base leading-relaxed text-foreground/80">{item.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

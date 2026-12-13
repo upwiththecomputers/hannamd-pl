@@ -1,0 +1,88 @@
+---
+import "@/styles/global.css";
+import { getImage } from "astro:assets";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import Header from "@/components/Header.astro";
+import { getContent, localePath, type Locale } from "@/lib/i18n";
+import interLatin from "@/fonts/inter-latin-standard-normal.woff2?url";
+import loraLatin from "@/fonts/lora-latin-wght-normal.woff2?url";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { meta, ui } = await getContent(locale);
+const site = Astro.site ?? new URL("https://hannamd.pl");
+const canonical = new URL(localePath(locale), site).href;
+const ogImage = meta.ogImage
+  ? new URL((await getImage({ src: meta.ogImage, width: 1200, height: 630 })).src, site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang={locale} class="dark h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d09" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pl" href={new URL("/", site).href} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/", site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={loraLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === "pl" ? "pl_PL" : "en_GB"} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={meta.siteName} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+  </head>
+  <body class="min-h-full flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:rounded focus:ring-2 focus:ring-ring"
+    >
+      {ui.skipToContent}
+    </a>
+    <Header locale={locale} />
+    <main id="main-content"><slot /></main>
+    <SpeedInsights />
+
+    <script>
+      // Scroll reveal — progressive enhancement; respects reduced motion.
+      const blocks = document.querySelectorAll<HTMLElement>(".reveal");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                obs.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.12 },
+        );
+        for (const el of blocks) {
+          // Don't hide blocks already on screen at load.
+          if (el.getBoundingClientRect().top < innerHeight) continue;
+          el.classList.add("is-armed");
+          obs.observe(el);
+        }
+      }
+    </script>
+  </body>
+</html>

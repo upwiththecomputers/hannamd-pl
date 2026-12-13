@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "siteName": "Hanna Mikulska-Delgaldo",
+    "title": "Hanna Mikulska-Delgaldo | Footwear Buyer",
+    "description": "Fashion industry expert with 5 years of experience as a footwear buyer. Managing production from design to delivery."
+  },
+  "ui": {
+    "skipToContent": "Skip to main content",
+    "languageNav": "Language",
+    "switchTo": {
+      "pl": "Przełącz na polski",
+      "en": "Switch to English"
+    },
+    "opensNewTab": "(opens in new tab)"
+  },
+  "hero": {
+    "heading": "Footwear Production. From Design to Delivery.",
+    "subheading": "Fashion industry expert with 5 years of experience as a professional buyer.",
+    "cta": "View my work"
+  },
+  "about": {
+    "title": "About me",
+    "pullQuote": "I am Hanna Mikulska-Delgaldo, a footwear buyer with over 5 years of experience in the fashion industry. I specialise in managing the full product lifecycle — from the initial design brief, through supplier sourcing and production oversight, to the on-time delivery of collections.",
+    "paragraphs": [
+      "I have worked with factories in Poland, Eastern Europe, and Asia, building lasting relationships grounded in quality, reliability, and mutual trust. I understand both the creative side — trends, materials, design — and the operational one: negotiations, production schedules, and quality control.",
+      "I believe a great buyer is not just a negotiator — they are a strategist who bridges a brand's vision with market realities."
+    ]
+  },
+  "work": {
+    "title": "My work",
+    "subtitle": "Selected projects and areas of specialisation",
+    "items": [
+      {
+        "heading": "Seasonal collections",
+        "description": "Full-cycle assortment management for SS and AW collections — from design brief through sourcing, sampling, and on-time delivery."
+      },
+      {
+        "heading": "Asia sourcing",
+        "description": "Building a network of vetted suppliers in Vietnam and China while maintaining quality standards and ethical production practices."
+      },
+      {
+        "heading": "Private label",
+        "description": "End-to-end private label projects for e-commerce brands — from concept through to finished product."
+      },
+      {
+        "heading": "Cost optimisation",
+        "description": "Reducing production costs while maintaining material standards and full compliance with technical specifications."
+      }
+    ],
+    "images": [
+      {
+        "src": "../../assets/footwear/01-fuzzy-slippers.png",
+        "alt": "Pink fuzzy slippers with bow details"
+      },
+      {
+        "src": "../../assets/footwear/02-black-sneakers.png",
+        "alt": "Black mesh sneakers with white sole"
+      },
+      {
+        "src": "../../assets/footwear/03-white-high-tops.png",
+        "alt": "White high-top sneakers by Bekkin"
+      },
+      {
+        "src": "../../assets/footwear/04-baby-shoes.png",
+        "alt": "Baby velcro shoes by Bekkin"
+      },
+      {
+        "src": "../../assets/footwear/05-tall-boots.png",
+        "alt": "Cream tall lace-up boots"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Areas of expertise",
+    "items": [
+      {
+        "title": "Category Management",
+        "description": "Planning and executing assortment strategies for women's and men's footwear collections."
+      },
+      {
+        "title": "Sourcing & Suppliers",
+        "description": "Identifying and vetting factories in Poland, Europe, and Asia. Building long-term partnerships."
+      },
+      {
+        "title": "Trend Analysis",
+        "description": "Monitoring global fashion trends and translating them into buying decisions aligned with brand DNA."
+      },
+      {
+        "title": "Negotiation",
+        "description": "Conducting price negotiations, payment terms, and production lead time agreements."
+      },
+      {
+        "title": "Quality Control",
+        "description": "Overseeing samples and production runs. Enforcing quality standards and technical specifications."
+      },
+      {
+        "title": "Project Management",
+        "description": "Coordinating production schedules, managing risk, and facilitating cross-departmental communication."
+      }
+    ]
+  },
+  "process": {
+    "title": "How I work",
+    "subtitle": "From brief to finished product",
+    "items": [
+      {
+        "title": "Brief & Research",
+        "description": "Analysing brand needs, reviewing seasonal trends, and defining the collection brief."
+      },
+      {
+        "title": "Design Direction",
+        "description": "Collaborating with the creative team on shapes, materials, and colour directions."
+      },
+      {
+        "title": "Sourcing",
+        "description": "Identifying and vetting suppliers and factories that meet quality and ethical requirements."
+      },
+      {
+        "title": "Sampling",
+        "description": "Approving material swatches and prototypes. Iterating with the factory until the standard is met."
+      },
+      {
+        "title": "Production",
+        "description": "Overseeing production orders, deadlines, and compliance with technical specifications."
+      },
+      {
+        "title": "Delivery",
+        "description": "Pre-shipment quality checks, logistics coordination, and on-time collection handover."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Let's work together",
+    "emailLabel": "Email",
+    "email": "hanna@mikulska-delgaldo.pl",
+    "linkedinLabel": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/hanna-mikulska-delgaldo"
+  }
+}

@@ -1,0 +1,56 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { getContent, pad, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { process } = await getContent(Astro.props.locale);
+
+// Alternating warm tints from the mist palette — per step
+const stepBg = [
+  "transparent",
+  "oklch(0.20 0.012 65 / 0.35)",
+  "oklch(0.21 0.018 15 / 0.35)",
+];
+const wave = "M0,0 C240,80 480,0 720,40 C960,80 1200,10 1440,50 L1440,80 L0,80 Z";
+---
+
+<section class="reveal relative overflow-hidden">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 md:h-16 block" aria-hidden="true">
+    <path d={wave} class="fill-ink"></path>
+  </svg>
+
+  <div class="px-4 sm:px-8 pt-4">
+    <div class="max-w-6xl mx-auto mb-12 md:mb-16">
+      <SectionLabel>{process.subtitle}</SectionLabel>
+      <h2 class="font-heading text-5xl md:text-6xl font-semibold tracking-tight text-mist-200">
+        {process.title}
+      </h2>
+    </div>
+  </div>
+
+  <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      process.items.map((item, i) => (
+        <li
+          class="px-8 md:px-12 py-10 border-b border-r border-mist-500/10 last:border-r-0 sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 sm:[&:nth-last-child(-n+2)]:border-b-0 lg:[&:nth-last-child(-n+3)]:border-b-0 transition-colors duration-300 hover:bg-mist-900/20"
+          style={`background:${stepBg[i % stepBg.length]}`}
+        >
+          <div
+            class="font-heading italic font-bold text-[7rem] md:text-[9rem] leading-none select-none text-mist-500/10 -mt-4 -ml-2"
+            aria-hidden="true"
+          >
+            {pad(i)}
+          </div>
+          <h3 class="font-heading text-xl md:text-2xl font-semibold text-mist-200 mb-3 -mt-4">{item.title}</h3>
+          <p class="font-sans font-light text-sm md:text-base leading-relaxed text-foreground/80">{item.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 md:h-16 block rotate-180" aria-hidden="true">
+    <path d={wave} class="fill-ink"></path>
+  </svg>
+</section>

@@ -1,0 +1,52 @@
+---
+import { getContent, localePath, locales, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const { ui } = await getContent(locale);
+---
+
+<header class="flex h-14 bg-ink shrink-0 items-center border-b border-mist-500/20">
+  <div class="flex w-full items-center justify-between px-4 lg:px-6">
+    <a
+      href={localePath(locale)}
+      class="p-4 -ml-4 uppercase text-xl font-sans font-extrabold tracking-tight rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      HMD
+    </a>
+    <nav aria-label={ui.languageNav}>
+      <ul class="flex items-center gap-1 text-sm font-sans font-medium">
+        {
+          locales.map((l, i) => (
+            <>
+              {i > 0 && (
+                <li class="text-muted-foreground/50 select-none" aria-hidden="true">
+                  |
+                </li>
+              )}
+              <li>
+                <a
+                  href={localePath(l)}
+                  hreflang={l}
+                  lang={l}
+                  aria-label={ui.switchTo[l]}
+                  aria-current={l === locale ? "page" : undefined}
+                  class:list={[
+                    "inline-block px-2 py-1 rounded uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    l === locale
+                      ? "text-mist-200 font-semibold"
+                      : "text-muted-foreground hover:text-foreground",
+                  ]}
+                >
+                  {l}
+                </a>
+              </li>
+            </>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

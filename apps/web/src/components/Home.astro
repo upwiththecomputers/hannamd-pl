@@ -1,0 +1,26 @@
+---
+import Base from "@/layouts/Base.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Work from "./Work.astro";
+import Skills from "./Skills.astro";
+import Process from "./Process.astro";
+import Contact from "./Contact.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Base locale={locale}>
+  <div class="flex flex-col flex-1">
+    <Hero locale={locale} />
+    <About locale={locale} />
+    <Work locale={locale} />
+    <Skills locale={locale} />
+    <Process locale={locale} />
+    <Contact locale={locale} />
+  </div>
+</Base>

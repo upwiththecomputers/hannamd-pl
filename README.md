@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hannamd.pl
 
-## Getting Started
+Portfolio site for Hanna Mikulska-Delgaldo, built with [Astro](https://astro.build) and Tailwind CSS. Static output, deployed on Vercel.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev      # http://localhost:4321
+bun run build    # type-check + static build to apps/web/dist
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All page copy lives in two files, one per language:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `apps/web/src/content/site/pl.json` → `/`
+- `apps/web/src/content/site/en.json` → `/en/`
 
-## Learn More
+The shape is validated at build time by `apps/web/src/content.config.ts`, so a missing field or a typo in a key fails the build instead of shipping a blank section.
 
-To learn more about Next.js, take a look at the following resources:
+Images go in `apps/web/src/assets/` and are referenced from the JSON with a relative path (e.g. `"../../assets/footwear/01-fuzzy-slippers.png"`). Astro resizes and converts them to WebP at build time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Hero photo:** add `"image"` and `"imageAlt"` to the `hero` object.
+- **Social share image:** add `"ogImage"` to the `meta` object.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Layout
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+apps/web/
+  src/content/site/   page copy (pl.json, en.json)
+  src/components/     one .astro file per section
+  src/layouts/        <head>, SEO and the scroll-reveal script
+  src/styles/         Tailwind theme, fonts
+.claude/skills/       Impeccable (design audit/polish) and ui-sdk (Vercel) agent skills
+```

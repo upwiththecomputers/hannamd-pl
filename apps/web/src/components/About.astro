@@ -1,0 +1,37 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { getContent, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { about } = await getContent(Astro.props.locale);
+---
+
+<section class="reveal px-4 sm:px-8 py-16 md:py-24 border-t border-mist-500/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 md:gap-20 items-start">
+      <div class="lg:sticky lg:top-24">
+        <SectionLabel>{about.title}</SectionLabel>
+        <div
+          class="font-heading italic font-bold text-[8rem] md:text-[10rem] leading-none select-none text-mist-500/8 -ml-3 -mb-8"
+          aria-hidden="true"
+        >
+          Hanna
+        </div>
+        <div class="w-8 h-0.5 bg-mist-500"></div>
+      </div>
+
+      <div class="space-y-8">
+        <p class="font-heading italic text-xl md:text-2xl leading-relaxed text-mist-200">
+          {about.pullQuote}
+        </p>
+        {
+          about.paragraphs.map((p) => (
+            <p class="font-sans font-light text-base md:text-lg leading-relaxed text-foreground/80">{p}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
