@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import { getContent, materialOf, pictureProps, stageCode, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { hero, meta, ui, process, contact } = await getContent(Astro.props.locale);
+const stages = process.items;
+// Stage cards fan clockwise behind the cover: stage 1 nearest, the last furthest out.
+// The step is wider on phones so each stage name clears the next card.
+// Set the headline phrase by phrase (one sentence per line group) so no word dangles.
+const headingPhrases = hero.heading.split(/(?<=[.!?])\s+/).filter(Boolean);
+---
+
+<section class="relative overflow-hidden">
+  <div
+    class="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-20 sm:px-8 md:pt-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:gap-8 lg:py-16"
+  >
+    <!-- Offer -->
+    <div class="lg:col-span-5">
+      <h1
+        class="text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[0.98] font-medium tracking-[-0.025em] [font-stretch:122%]"
+      >
+        {headingPhrases.map((phrase) => <span class="block [text-wrap:balance]">{phrase}</span>)}
+      </h1>
+      <p class="mt-7 max-w-md text-lg leading-relaxed text-chalk-dim md:text-xl">
+        {hero.subheading}
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a
+          id="hero-contact"
+          href={`mailto:${contact.email}`}
+          class="inline-flex min-h-12 items-center gap-3 rounded-full bg-brass py-3 pr-6 pl-3 font-semibold text-ink shadow-[0_10px_24px_-12px_rgb(0_0_0/0.9)] transition-colors hover:bg-brass-bright"
+        >
+          <span class="eyelet !size-6" aria-hidden="true"></span>
+          {ui.contactCta}
+        </a>
+        <a href="#stage-1" class="min-h-11 content-center font-medium underline decoration-brass/60 hover:decoration-brass">
+          {hero.cta}
+        </a>
+      </div>
+    </div>
+
+    <!-- Swatch fan: the whole cycle in one hand -->
+    <div class="lg:col-span-7">
+      <nav aria-label={ui.cycleLabel} class="relative mx-auto [--fan-step:11deg] sm:[--fan-step:7.5deg] aspect-[1/0.9] w-full max-w-[44rem]">
+        <ol class="contents">
+          {
+            stages.map((stage, i) => (
+              <li class="contents">
+                <a
+                  href={`#stage-${i + 1}`}
+                  class:list={[
+                    "fan-card material absolute top-[6%] left-[4%] h-[80%] w-[52%] rounded-[14px] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)]",
+                    `mat-${materialOf(i)}`,
+                  ]}
+                  style={`--i:${i};--angle:calc(${i + 1} * var(--fan-step));z-index:${stages.length - i}`}
+                >
+                  <span class="absolute top-3.5 right-2 flex items-center gap-2.5 whitespace-nowrap [writing-mode:vertical-rl] sm:top-4 sm:right-2.5">
+                    <span class="hidden font-mono text-[0.7rem] tracking-wide sm:inline">{stageCode(i, stages.length)}</span>
+                    <span class="text-[0.75rem] leading-none font-semibold [font-stretch:70%] sm:text-[1.05rem] sm:[font-stretch:108%]">{stage.title}</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+
+        <!-- Cover card -->
+        <div
+          class="material mat-board stitched absolute top-[6%] left-[4%] z-10 flex h-[80%] w-[52%] flex-col rounded-[14px] p-5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.95)] ring-1 ring-rule sm:p-6"
+        >
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] bg-board shadow-[inset_0_2px_10px_rgb(0_0_0/0.8)]">
+            {
+              hero.image ? (
+                <Image
+                  {...pictureProps(hero.image)}
+                  alt={hero.imageAlt ?? meta.siteName}
+                  widths={[320, 480, 720]}
+                  sizes="(max-width: 1024px) 50vw, 340px"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="size-full object-cover"
+                />
+              ) : (
+                <span
+                  class="absolute inset-0 grid place-items-center text-[clamp(3rem,9vw,5.5rem)] font-semibold tracking-tight text-chalk/10 [font-stretch:125%]"
+                  aria-hidden="true"
+                >
+                  HD
+                </span>
+              )
+            }
+          </div>
+          <div class="mt-auto pt-4 pl-8 sm:pl-9">
+            <p class="text-base leading-tight font-semibold [font-stretch:118%] sm:text-xl">{meta.siteName}</p>
+            <p class="mt-1 font-mono text-[0.7rem] tracking-wide text-chalk-dim uppercase ">{ui.role}</p>
+          </div>
+        </div>
+
+        <!-- Brass rivet binding the book -->
+        <span
+          class="eyelet absolute z-20 !size-7"
+          style="left: calc(4% + 52% * 0.09 - 0.875rem); top: calc(6% + 80% * 0.92 - 0.875rem)"
+          aria-hidden="true"></span>
+      </nav>
+    </div>
+  </div>
+</section>

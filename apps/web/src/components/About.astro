@@ -1,0 +1,33 @@
+---
+import { getContent, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { about, meta, ui } = await getContent(Astro.props.locale);
+---
+
+<section aria-labelledby="about-title" class="border-y border-rule bg-board-raised/50">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 md:grid-cols-12 md:py-32">
+    <div class="md:col-span-4">
+      <h2 id="about-title" class="text-[clamp(2.2rem,4vw,3.25rem)] leading-none font-medium tracking-[-0.02em] [font-stretch:112%]">
+        {about.title}
+      </h2>
+      <!-- Swatch-book label card -->
+      <div class="material mat-bone stitched mt-10 max-w-xs rounded-[14px] p-6 shadow-[0_14px_30px_-16px_rgb(0_0_0/0.9)]">
+        <span class="eyelet" aria-hidden="true"></span>
+        <p class="mt-6 text-2xl leading-tight font-semibold [font-stretch:118%]">{meta.siteName}</p>
+        <p class="mt-2 font-mono text-[0.7rem] tracking-wide uppercase">{ui.role}</p>
+      </div>
+    </div>
+
+    <div class="md:col-span-8 md:pl-8">
+      <p class="text-[clamp(1.4rem,2.4vw,2rem)] leading-[1.3] font-normal tracking-[-0.01em] [font-stretch:104%]">
+        {about.pullQuote}
+      </p>
+      <div class="mt-10 grid gap-6 text-lg leading-relaxed text-chalk-dim lg:grid-cols-2 lg:gap-10">
+        {about.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>

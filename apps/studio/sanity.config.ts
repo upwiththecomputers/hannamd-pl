@@ -5,7 +5,7 @@ import { schemaTypes } from "./schemas";
 
 export default defineConfig({
   name: "default",
-  title: "Hanna Mikulska-Delgaldo",
+  title: "Hanna Delgaldo",
 
   projectId: "s1yhlmxl",
   dataset: "production",

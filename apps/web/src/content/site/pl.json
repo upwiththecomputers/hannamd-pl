@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "siteName": "Hanna Delgaldo",
+    "title": "Hanna Delgaldo | Kupiec obuwia",
+    "description": "Ekspert branży fashion z 5-letnim doświadczeniem jako kupiec obuwia. Zarządzanie produkcją od projektu do dostawy."
+  },
+  "ui": {
+    "skipToContent": "Przejdź do treści głównej",
+    "languageNav": "Język",
+    "switchTo": {
+      "pl": "Przełącz na polski",
+      "en": "Switch to English"
+    },
+    "opensNewTab": "(otwiera się w nowej karcie)",
+    "carousel": {
+      "label": "Zdjęcia obuwia",
+      "previous": "Poprzednie zdjęcie",
+      "next": "Następne zdjęcie",
+      "choose": "Wybierz stronę"
+    },
+    "role": "Kupiec obuwia",
+    "contactCta": "Napisz do mnie",
+    "cycleLabel": "Pełny cykl produkcji",
+    "stage": "Etap",
+    "materials": [
+      "Papier",
+      "Skóra licowa",
+      "Nubuk",
+      "Zamsz",
+      "Siatka",
+      "Karton kraft"
+    ]
+  },
+  "hero": {
+    "heading": "Produkcja obuwia. Od projektu do dostawy.",
+    "subheading": "Ekspert branży fashion, z 5-letnim doświadczeniem jako kupiec.",
+    "cta": "Zobacz cały cykl"
+  },
+  "about": {
+    "title": "O mnie",
+    "pullQuote": "Jestem Hanna Delgaldo, kupcową obuwia z ponad 5-letnim doświadczeniem w branży fashion. Specjalizuję się w zarządzaniu cyklem życia produktu – od pierwszego briefu projektowego, przez pozyskanie dostawców i nadzór nad produkcją, aż po terminową dostawę kolekcji.",
+    "paragraphs": [
+      "Pracowałam z fabrykami w Polsce, Europie Wschodniej i Azji, budując trwałe relacje oparte na jakości, terminowości i wzajemnym zaufaniu. Rozumiem zarówno stronę kreatywną – trendy, materiałoznawstwo, design – jak i operacyjną: negocjacje, harmonogramy produkcji i kontrolę jakości.",
+      "Wierzę, że dobry kupiec to nie tylko negocjator – to strateg, który łączy wizję marki z realiami rynku."
+    ]
+  },
+  "work": {
+    "title": "Moje prace",
+    "subtitle": "Wybrane projekty i obszary specjalizacji",
+    "items": [
+      {
+        "heading": "Kolekcje sezonowe",
+        "description": "Zarządzanie asortymentem dla kolekcji SS i AW — od briefu projektowego przez sourcing, próbki, aż po terminową dostawę."
+      },
+      {
+        "heading": "Sourcing Azja",
+        "description": "Budowanie sieci zweryfikowanych dostawców w Wietnamie i Chinach przy zachowaniu standardów jakości i etyki produkcji."
+      },
+      {
+        "heading": "Private label",
+        "description": "Prowadzenie kompleksowych projektów private label dla marek e-commerce — od konceptu po gotowy produkt."
+      },
+      {
+        "heading": "Optymalizacja kosztów",
+        "description": "Redukcja kosztów produkcji przy zachowaniu standardów materiałowych i pełnej zgodności ze specyfikacją techniczną."
+      }
+    ],
+    "images": [
+      {
+        "src": "../../assets/footwear/01-fuzzy-slippers.png",
+        "alt": "Różowe futrzane kapcie z kokardkami"
+      },
+      {
+        "src": "../../assets/footwear/02-black-sneakers.png",
+        "alt": "Czarne sneakersy z siateczki z białą podeszwą"
+      },
+      {
+        "src": "../../assets/footwear/03-white-high-tops.png",
+        "alt": "Białe wysokie sneakersy Bekkin"
+      },
+      {
+        "src": "../../assets/footwear/04-baby-shoes.png",
+        "alt": "Dziecięce buty na rzepy Bekkin"
+      },
+      {
+        "src": "../../assets/footwear/05-tall-boots.png",
+        "alt": "Kremowe wysokie botki sznurowane"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Umiejętności",
+    "subtitle": "Obszary specjalizacji",
+    "items": [
+      {
+        "title": "Zarządzanie kategorią",
+        "description": "Planowanie i realizacja strategii asortymentowej dla kolekcji obuwia damskiego i męskiego."
+      },
+      {
+        "title": "Sourcing & Dostawcy",
+        "description": "Pozyskiwanie i weryfikacja fabryk w Polsce, Europie i Azji. Budowanie długoterminowych relacji."
+      },
+      {
+        "title": "Analiza trendów",
+        "description": "Monitorowanie światowych trendów modowych i przekładanie ich na decyzje zakupowe zgodne z DNA marki."
+      },
+      {
+        "title": "Negocjacje",
+        "description": "Prowadzenie negocjacji cenowych, warunków płatności i terminów realizacji zamówień."
+      },
+      {
+        "title": "Kontrola jakości",
+        "description": "Nadzór nad próbkami i sezonami produkcyjnymi. Egzekwowanie standardów jakości i specyfikacji technicznych."
+      },
+      {
+        "title": "Zarządzanie projektami",
+        "description": "Koordynacja harmonogramów produkcji, zarządzanie ryzykiem i komunikacja między działami."
+      }
+    ]
+  },
+  "process": {
+    "title": "Jak pracuję",
+    "subtitle": "Od briefu do gotowego produktu",
+    "items": [
+      {
+        "title": "Brief & Badania",
+        "description": "Analiza potrzeb marki, przegląd trendów sezonowych i określenie założeń kolekcji."
+      },
+      {
+        "title": "Kierunek projektowy",
+        "description": "Współpraca z działem kreatywnym przy doborze kształtów, materiałów i kolorów."
+      },
+      {
+        "title": "Sourcing",
+        "description": "Identyfikacja i weryfikacja dostawców oraz fabryk spełniających wymagania jakościowe i etyczne."
+      },
+      {
+        "title": "Próbki",
+        "description": "Zatwierdzanie próbek materiałowych i prototypów. Iteracyjna praca z fabryką do osiągnięcia standardu."
+      },
+      {
+        "title": "Produkcja",
+        "description": "Nadzór nad zleceniami produkcyjnymi, terminami i zgodnością ze specyfikacją techniczną."
+      },
+      {
+        "title": "Dostawa",
+        "description": "Kontrola jakości przed wysyłką, koordynacja logistyki i odbiór kolekcji na czas."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Zapraszam do współpracy",
+    "emailLabel": "E-mail",
+    "email": "hanna@mikulska-delgaldo.pl",
+    "linkedinLabel": "LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/in/hanna-mikulska-delgaldo"
+  }
+}

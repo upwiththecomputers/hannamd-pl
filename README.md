@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hannamd.pl
 
-## Getting Started
+Portfolio site for Hanna Delgaldo. **Astro** (static) + **React** islands + **Sanity** CMS, deployed on Vercel.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+apps/web     Astro site (Tailwind v4, @astrojs/react, @sanity/astro, @ui-sdk/react)
+apps/studio  Sanity Studio: where the content is edited
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun install
+bun run dev      # site on http://localhost:4321, Studio on http://localhost:3333
+bun run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+Edit everything in **Sanity Studio** (`apps/studio`, or the deployed Studio from `bun run --cwd apps/studio deploy`). Each text field has a Polish and an English value; `/` shows Polish, `/en/` English.
 
-To learn more about Next.js, take a look at the following resources:
+The site fetches Sanity **once per build** (`apps/web/src/content.config.ts`), so a published change appears after the next deploy. To make publishing redeploy automatically:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Vercel → Project → Settings → Git → **Deploy Hooks**: create a hook for `main`, copy the URL.
+2. sanity.io/manage → project → API → **Webhooks**: add that URL, trigger on create/update/delete.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`apps/web/src/content/site/{pl,en}.json` holds interface strings that aren't in Sanity (skip link, carousel button labels) and a fallback copy of the content. Any field left empty in Sanity uses the fallback. If Sanity can't be reached, Vercel and CI builds fail instead of shipping stale copy; local builds warn and use the fallback.
 
-## Deploy on Vercel
+## UI components
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Interactive parts use [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react`): the footwear **Carousel** (a React island hydrated when it scrolls into view) and **Separator**. Agent skills for ui-sdk and [Impeccable](https://impeccable.style) live in `.claude/skills/`.

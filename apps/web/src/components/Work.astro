@@ -1,0 +1,48 @@
+---
+import { getImage } from "astro:assets";
+import FootwearCarousel, { type Slide } from "./FootwearCarousel";
+import { getContent, pictureProps, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { work, ui } = await getContent(Astro.props.locale);
+
+// Optimise each photo here; the React carousel only receives URLs.
+const slides: Slide[] = await Promise.all(
+  work.images.map(async ({ src, alt }) => {
+    const img = await getImage({ ...pictureProps(src), widths: [400, 800, 1200], format: "webp" });
+    return {
+      src: img.src,
+      srcSet: img.srcSet.attribute,
+      width: Number(img.attributes.width),
+      height: Number(img.attributes.height),
+      alt,
+    };
+  }),
+);
+---
+
+<section id="work" aria-labelledby="work-title" class="mx-auto max-w-7xl scroll-mt-16 px-5 py-24 sm:px-8 md:py-32">
+  <div class="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
+    <h2 id="work-title" class="text-[clamp(2.4rem,5vw,4.25rem)] leading-none font-medium tracking-[-0.02em] [font-stretch:112%] md:col-span-7">
+      {work.title}
+    </h2>
+    <p class="max-w-sm text-lg text-chalk-dim md:col-span-5 md:justify-self-end">{work.subtitle}</p>
+  </div>
+
+  {slides.length > 0 && <FootwearCarousel client:visible slides={slides} labels={ui.carousel} />}
+
+  {
+    work.items.length > 0 && (
+      <dl class="mt-20 border-t border-rule">
+        {work.items.map((item) => (
+          <div class="grid gap-3 border-b border-rule py-8 md:grid-cols-12 md:gap-8">
+            <dt class="text-2xl leading-tight font-semibold [font-stretch:110%] md:col-span-5">{item.heading}</dt>
+            <dd class="text-lg leading-relaxed text-chalk-dim md:col-span-7">{item.description}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</section>

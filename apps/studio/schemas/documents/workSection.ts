@@ -18,7 +18,7 @@ export const workSectionType = defineType({
     defineField({
       name: 'images',
       title: 'Carousel Images',
-      description: 'Images displayed in the scroll-driven carousel above the work items',
+      description: 'Footwear photos shown in the carousel above the work items',
       type: 'array',
       of: [
         {
