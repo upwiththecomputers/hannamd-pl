@@ -14,7 +14,7 @@ Not the target (confirmed): in-house job recruiters. The site may still be seen 
 
 ## Product Purpose
 
-hannamd.pl is the professional site of Hanna Mikulska-Delgaldo, a footwear buyer with 5+ years in the fashion industry. It exists to turn a prospective client's first visit into a project inquiry.
+hannamd.pl is the professional site of Hanna Delgaldo, a footwear buyer with 5+ years in the fashion industry. It exists to turn a prospective client's first visit into a project inquiry.
 
 Success = a qualified brand gets in touch (email or LinkedIn) about a sourcing, private-label or collection-production project.
 
@@ -35,21 +35,25 @@ A client evaluates Hanna alongside agencies, sourcing offices and other freelanc
 ## Capabilities and Constraints
 
 - **Bilingual:** Polish is the default at `/`; English is at `/en/`. Every piece of content must exist in both, and the build enforces this.
-- **Content source:** `src/content/site/{pl,en}.json`, a typed Astro content collection. There is no CMS. Edits are commits.
-- **Stack (existing):** Astro 7 static site, Tailwind CSS v4, deployed on Vercel with Speed Insights. `@ui-sdk/core` and `@ui-sdk/web` are installed for interactive behaviors.
+- **Content source:** Sanity CMS (project `s1yhlmxl`, dataset `production`), edited in Sanity Studio (`apps/studio`). Every text field is localised PL/EN. The site reads Sanity **at build time**, so a published change goes live on the next deploy. Automatic redeploys need a Sanity webhook → Vercel deploy hook, which the owner has not yet confirmed is set up.
+- **Fallback copy:** `src/content/site/{pl,en}.json` holds UI strings that aren't in Sanity and fills any field Sanity leaves empty. Production builds fail rather than ship it when Sanity is unreachable.
+- **Who edits content:** not established. Don't assume a non-technical editor.
+- **Stack (existing):** Astro 7 static site with React islands (`@astrojs/react`), `@sanity/astro`, Tailwind CSS v4, deployed on Vercel with Speed Insights. Interactive parts use **ui-sdk** (`@ui-sdk/react`): Carousel for footwear photos, Separator. Prefer ui-sdk components for any new interactive pattern.
 - **Contact channels:** email `hanna@mikulska-delgaldo.pl` and LinkedIn. No contact form.
 - **Terminology:** "kupiec obuwia" / "footwear buyer"; collections are named SS and AW; "private label"; "sourcing"; "sampling / próbki".
 - **Undecided:** whether past brands or employers may be named publicly. This is not confirmed, so treat every brand name as unapproved. That includes the "Bekkin" mention in current image alt text, which needs sign-off.
 
 ## Brand Commitments
 
-- Name: **Hanna Mikulska-Delgaldo**; monogram **HMD** in the header.
+- Name: **Hanna Delgaldo** (confirmed; previously Hanna Mikulska-Delgaldo). Site title pattern: "Hanna Delgaldo | Footwear Buyer" / "Hanna Delgaldo | Kupiec obuwia".
+- Monogram **HMD** in the header and the domain hannamd.pl still reflect the old name. Whether to keep them is **undecided**.
+- The contact email (hanna@mikulska-delgaldo.pl) and LinkedIn URL use the old name. They are real addresses, so leave them unless the owner supplies new ones.
 - Voice: first person, professional and plain. Polish copy uses feminine forms ("kupcowa", "pracowałam").
 - No other binding brand assets or references have been established.
 
 ## Evidence on Hand
 
-- **Product photos:** real photos of the footwear exist (confirmed) but **are not in the repo yet**. `src/assets/footwear/*.png` are identical grey placeholders, and the hero portrait is missing. They lived on Sanity's CDN before the Astro migration. Never present the placeholders as work.
+- **Product photos:** real photos of the footwear exist (confirmed) but **are not in the repo yet**. `src/assets/footwear/*.png` are identical grey placeholders, and the hero portrait is missing. They should be uploaded in Sanity Studio (Hero → image, Work → Carousel Images). Sanity's current documents may already hold them; this couldn't be verified offline. Never present the placeholders as work.
 - **Results / numbers:** concrete outcomes (e.g. cost savings, collections delivered, SKUs) exist (confirmed) but **have not been supplied**. Do not invent or estimate figures. Ask for them.
 - **Copy:** full PL/EN text for hero, about, work areas, skills, process and contact is in `src/content/site/`.
 - **Absent:** testimonials, client logos and case studies. None exist in the repo, so do not fabricate them.
