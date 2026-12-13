@@ -17,7 +17,19 @@
       "previous": "Poprzednie zdjęcie",
       "next": "Następne zdjęcie",
       "choose": "Wybierz stronę"
-    }
+    },
+    "role": "Kupiec obuwia",
+    "contactCta": "Napisz do mnie",
+    "cycleLabel": "Pełny cykl produkcji",
+    "stage": "Etap",
+    "materials": [
+      "Papier",
+      "Skóra licowa",
+      "Nubuk",
+      "Zamsz",
+      "Siatka",
+      "Karton kraft"
+    ]
   },
   "hero": {
     "heading": "Produkcja obuwia. Od projektu do dostawy.",

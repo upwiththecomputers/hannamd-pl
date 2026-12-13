@@ -1,56 +1,44 @@
 ---
-import SectionLabel from "./SectionLabel.astro";
-import { getContent, pad, type Locale } from "@/lib/i18n";
+import { getContent, materialOf, stageCode, type Locale } from "@/lib/i18n";
 
 interface Props {
   locale: Locale;
 }
-const { process } = await getContent(Astro.props.locale);
-
-// Alternating warm tints from the mist palette — per step
-const stepBg = [
-  "transparent",
-  "oklch(0.20 0.012 65 / 0.35)",
-  "oklch(0.21 0.018 15 / 0.35)",
-];
-const wave = "M0,0 C240,80 480,0 720,40 C960,80 1200,10 1440,50 L1440,80 L0,80 Z";
+const { process, ui } = await getContent(Astro.props.locale);
+const total = process.items.length;
 ---
 
-<section class="reveal relative overflow-hidden">
-  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 md:h-16 block" aria-hidden="true">
-    <path d={wave} class="fill-ink"></path>
-  </svg>
-
-  <div class="px-4 sm:px-8 pt-4">
-    <div class="max-w-6xl mx-auto mb-12 md:mb-16">
-      <SectionLabel>{process.subtitle}</SectionLabel>
-      <h2 class="font-heading text-5xl md:text-6xl font-semibold tracking-tight text-mist-200">
-        {process.title}
-      </h2>
-    </div>
+<section id="process" aria-labelledby="process-title" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+  <div class="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
+    <h2 id="process-title" class="text-[clamp(2.4rem,5vw,4.25rem)] leading-none font-medium tracking-[-0.02em] [font-stretch:112%] md:col-span-7">
+      {process.title}
+    </h2>
+    <p class="max-w-sm text-lg text-chalk-dim md:col-span-5 md:justify-self-end">{process.subtitle}</p>
   </div>
 
-  <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+  <!-- The swatch book, opened: one material card per stage, bound on the left -->
+  <ol class="relative space-y-2.5">
     {
       process.items.map((item, i) => (
         <li
-          class="px-8 md:px-12 py-10 border-b border-r border-mist-500/10 last:border-r-0 sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 sm:[&:nth-last-child(-n+2)]:border-b-0 lg:[&:nth-last-child(-n+3)]:border-b-0 transition-colors duration-300 hover:bg-mist-900/20"
-          style={`background:${stepBg[i % stepBg.length]}`}
+          id={`stage-${i + 1}`}
+          class:list={[
+            "material stitched scroll-mt-24 grid gap-x-8 gap-y-3 rounded-[14px] px-6 py-8 shadow-[0_14px_30px_-16px_rgb(0_0_0/0.9)] sm:grid-cols-[auto_1fr] sm:px-10 md:grid-cols-[13rem_1fr_1.2fr] md:items-center md:py-10",
+            `mat-${materialOf(i)}`,
+          ]}
         >
-          <div
-            class="font-heading italic font-bold text-[7rem] md:text-[9rem] leading-none select-none text-mist-500/10 -mt-4 -ml-2"
-            aria-hidden="true"
-          >
-            {pad(i)}
+          <div class="flex items-center gap-4 font-mono text-[0.7rem] tracking-wide uppercase">
+            <span class="eyelet" aria-hidden="true" />
+            <span>
+              <span class="sr-only">{ui.stage} </span>
+              {stageCode(i, total)}
+              <span class="block opacity-80">{ui.materials[i % ui.materials.length]}</span>
+            </span>
           </div>
-          <h3 class="font-heading text-xl md:text-2xl font-semibold text-mist-200 mb-3 -mt-4">{item.title}</h3>
-          <p class="font-sans font-light text-sm md:text-base leading-relaxed text-foreground/80">{item.description}</p>
+          <h3 class="text-2xl leading-tight font-semibold [font-stretch:110%] md:text-[2rem]">{item.title}</h3>
+          <p class="text-base leading-relaxed sm:col-start-2 md:col-start-auto md:text-lg">{item.description}</p>
         </li>
       ))
     }
   </ol>
-
-  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 md:h-16 block rotate-180" aria-hidden="true">
-    <path d={wave} class="fill-ink"></path>
-  </svg>
 </section>

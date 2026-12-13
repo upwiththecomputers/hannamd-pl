@@ -134,6 +134,12 @@ const site = defineCollection({
         switchTo: z.object({ pl: z.string(), en: z.string() }),
         opensNewTab: z.string(),
         carousel: z.object({ label: z.string(), previous: z.string(), next: z.string(), choose: z.string() }),
+        role: z.string(),
+        contactCta: z.string(),
+        cycleLabel: z.string(),
+        stage: z.string(),
+        /** Material printed on each process stage card, in stage order. */
+        materials: z.array(z.string()).length(6),
       }),
       hero: z.object({
         heading: z.string(),

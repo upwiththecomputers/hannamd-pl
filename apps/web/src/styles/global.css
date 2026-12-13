@@ -1,98 +1,219 @@
 @import "tailwindcss";
 
+/* Archivo (variable: wght 100–900, wdth 62–125) and Martian Mono for printed codes. */
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-latin-standard-normal.woff2") format("woff2");
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-latin-ext-standard-normal.woff2") format("woff2");
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Lora";
-  src: url("../fonts/lora-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
+  font-family: "Martian Mono";
+  src: url("../fonts/martian-mono-latin.woff2") format("woff2");
+  font-weight: 400 500;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Lora";
-  src: url("../fonts/lora-latin-ext-wght-normal.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
+  font-family: "Martian Mono";
+  src: url("../fonts/martian-mono-latin-ext.woff2") format("woff2");
+  font-weight: 400 500;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Lora";
-  src: url("../fonts/lora-latin-wght-italic.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Lora";
-  src: url("../fonts/lora-latin-ext-wght-italic.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: italic;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @theme {
-  /* Warm palette extracted from the hero photo:
-     cream/ivory for headings, dusty rose/mauve for borders & accents */
-  --color-mist-50: oklch(0.97 0.008 65);
-  --color-mist-100: oklch(0.93 0.015 65);
-  --color-mist-200: oklch(0.89 0.022 65);
-  --color-mist-300: oklch(0.8 0.035 50);
-  --color-mist-400: oklch(0.68 0.05 35);
-  --color-mist-500: oklch(0.53 0.065 15);
-  --color-mist-600: oklch(0.41 0.055 10);
-  --color-mist-700: oklch(0.31 0.04 10);
-  --color-mist-800: oklch(0.22 0.025 10);
-  --color-mist-900: oklch(0.14 0.015 10);
+  /* Mount board and the text printed on it */
+  --color-board: #141311;
+  --color-board-raised: #1c1b18;
+  --color-chalk: #ece7dd;
+  --color-chalk-dim: #b3ac9f;
+  --color-ink: #17150f;
+  --color-rule: rgb(236 231 221 / 0.12);
 
-  --color-ink: #0d0d09;
-  --color-background: oklch(0.145 0 0);
-  --color-foreground: oklch(0.985 0 0);
-  --color-muted-foreground: oklch(0.708 0 0);
-  --color-ring: oklch(0.556 0 0);
+  /* Brass: eyelets, ring, actions */
+  --color-brass: #c9a15e;
+  --color-brass-bright: #dcb878;
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-heading: "Lora", Georgia, serif;
-  --font-mono: ui-monospace, "Courier New", monospace;
+  /* The six materials, one per stage of the cycle */
+  --color-bone: #e3d9c6; /* paper: brief */
+  --color-oxblood: #5a1d22; /* full-grain leather: design */
+  --color-navy: #22324a; /* nubuck: sourcing */
+  --color-sage: #808b6c; /* suede: sampling */
+  --color-mesh: #252724; /* mesh: production */
+  --color-kraft: #a57f51; /* carton: delivery */
 
-  --animate-reveal-up: reveal-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
 
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    @apply font-sans antialiased;
+    @apply font-sans antialiased bg-board text-chalk;
     color-scheme: dark;
     scroll-behavior: smooth;
+    font-size: 100%;
   }
   body {
-    @apply bg-ink text-foreground;
+    /* faint fibre grain of mount board */
+    background-image: var(--grain);
+    background-size: 220px;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='turbulence' baseFrequency='.045 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 .62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+/* ── Materials ─────────────────────────────────────────── */
+.material {
+  position: relative;
+  isolation: isolate;
+}
+/* texture layer sits under the content */
+.material::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* stitching inset from the edge */
+.stitched::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 1px dashed currentColor;
+  border-radius: calc(var(--radius-card, 14px) - 0.4rem);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.mat-bone {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+.mat-bone::before {
+  background-image:
+    repeating-linear-gradient(90deg, rgb(23 21 15 / 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgb(23 21 15 / 0.03) 0 1px, transparent 1px 4px);
+}
+.mat-oxblood {
+  background: var(--color-oxblood);
+  color: var(--color-chalk);
+}
+.mat-oxblood::before,
+.mat-navy::before {
+  background-image: var(--leather);
+  background-size: 140px;
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+}
+.mat-navy {
+  background: var(--color-navy);
+  color: var(--color-chalk);
+}
+.mat-sage {
+  background: var(--color-sage);
+  color: var(--color-ink);
+}
+.mat-sage::before {
+  /* suede nap: soft directional streaks */
+  background-image: var(--grain), linear-gradient(125deg, rgb(255 255 255 / 0.07), transparent 45%, rgb(0 0 0 / 0.08));
+  background-size: 120px, 100%;
+}
+.mat-mesh {
+  background: var(--color-mesh);
+  color: var(--color-chalk);
+}
+.mat-mesh::before {
+  background-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.55) 0 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+}
+.mat-kraft {
+  background: var(--color-kraft);
+  color: var(--color-ink);
+}
+.mat-kraft::before {
+  /* carton fibre */
+  background-image: var(--grain), repeating-linear-gradient(0deg, rgb(23 21 15 / 0.05) 0 1px, transparent 1px 5px);
+  background-size: 90px, 100%;
+}
+.mat-board {
+  background: var(--color-board-raised);
+  color: var(--color-chalk);
+}
+
+/* brass eyelet punched through a card */
+.eyelet {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--color-board) 0 34%, #8c6a35 36%, var(--color-brass-bright) 52%, var(--color-brass) 68%, #6f5226 100%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  flex-shrink: 0;
+}
+
+}
+
+/* ── Hero swatch fan ───────────────────────────────────── */
+.fan-card {
+  transform-origin: 9% 92%;
+  transform: rotate(var(--angle));
+  transition: transform 0.5s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fan-card {
+    animation: fan-open 1.3s var(--ease-out-expo) both;
+    animation-delay: calc(150ms + var(--i) * 70ms);
+  }
+  .fan-card:hover,
+  .fan-card:focus-visible {
+    transform: rotate(var(--angle)) translate(0.4rem, -0.9rem);
+  }
+}
+@keyframes fan-open {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--angle));
   }
 }
 
@@ -100,21 +221,4 @@
   html {
     scroll-behavior: auto;
   }
-  .animate-reveal-up {
-    animation: none;
-  }
-}
-
-/* Scroll reveal: content is visible without JS; the script adds .is-armed
-   before first paint and .is-visible once the block enters the viewport. */
-.reveal.is-armed {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.is-armed.is-visible {
-  opacity: 1;
-  transform: none;
 }

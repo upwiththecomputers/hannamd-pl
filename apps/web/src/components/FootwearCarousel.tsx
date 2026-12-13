@@ -17,7 +17,7 @@ type Props = {
 };
 
 const control =
-  "flex size-12 shrink-0 items-center justify-center rounded-full border border-mist-500/50 text-mist-200 transition-colors duration-200 hover:bg-mist-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-disabled:opacity-30 data-disabled:hover:bg-transparent";
+  "flex size-12 shrink-0 items-center justify-center rounded-full border border-brass/60 text-brass-bright transition-colors duration-200 hover:bg-brass hover:text-ink data-disabled:opacity-30 data-disabled:hover:bg-transparent data-disabled:hover:text-brass-bright";
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
   return (
@@ -31,11 +31,12 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
 export default function FootwearCarousel({ slides, labels }: Props) {
   return (
     <Carousel aria-label={labels.label} slidesPerPage="auto" className="block">
-      <CarouselViewport className="overflow-x-auto [scrollbar-width:none] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg">
+      <CarouselViewport className="-m-2 overflow-x-auto p-2 [scrollbar-width:none] rounded-[18px]">
         <CarouselContent className="flex gap-6">
           {slides.map((slide, i) => (
             <CarouselItem key={i} className="basis-full md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)] shrink-0">
-              <figure className="aspect-square overflow-hidden rounded-lg border border-mist-500/15 bg-white/[0.02]">
+              <figure className="material mat-board stitched relative aspect-square overflow-hidden rounded-[14px] p-6 shadow-[0_14px_30px_-16px_rgb(0_0_0/0.9)] ring-1 ring-rule">
+                <span className="eyelet absolute top-4 left-4" aria-hidden="true" />
                 <img
                   src={slide.src}
                   srcSet={slide.srcSet}
@@ -45,7 +46,7 @@ export default function FootwearCarousel({ slides, labels }: Props) {
                   alt={slide.alt}
                   loading="lazy"
                   decoding="async"
-                  className="size-full object-contain"
+                  className="size-full rounded-[6px] object-contain"
                 />
               </figure>
             </CarouselItem>
@@ -60,9 +61,9 @@ export default function FootwearCarousel({ slides, labels }: Props) {
               key={i}
               page={i + 1}
               aria-label={`${i + 1}`}
-              className="group flex size-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex size-8 items-center justify-center rounded-full"
             >
-              <span className="block size-2 rounded-full bg-mist-500/40 transition-all duration-300 group-hover:bg-mist-400 group-data-selected:w-6 group-data-selected:bg-mist-200" />
+              <span className="block h-1.5 w-3 rounded-full bg-chalk/25 transition-all duration-300 group-hover:bg-chalk/50 group-data-selected:w-7 group-data-selected:bg-brass" />
             </CarouselIndicator>
           ))}
         </CarouselIndicatorGroup>

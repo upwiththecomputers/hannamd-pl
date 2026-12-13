@@ -17,7 +17,19 @@
       "previous": "Previous photo",
       "next": "Next photo",
       "choose": "Choose a page"
-    }
+    },
+    "role": "Footwear buyer",
+    "contactCta": "Write to me",
+    "cycleLabel": "The full production cycle",
+    "stage": "Stage",
+    "materials": [
+      "Paper",
+      "Full-grain leather",
+      "Nubuck",
+      "Suede",
+      "Mesh",
+      "Kraft carton"
+    ]
   },
   "hero": {
     "heading": "Footwear Production. From Design to Delivery.",
