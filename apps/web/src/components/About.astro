@@ -4,7 +4,7 @@ import { getContent, type Locale } from "@/lib/i18n";
 interface Props {
   locale: Locale;
 }
-const { about, meta, ui, hero } = await getContent(Astro.props.locale);
+const { about, meta, ui } = await getContent(Astro.props.locale);
 ---
 
 <section aria-labelledby="about-title" class="border-y border-rule bg-board-raised/50">
@@ -18,7 +18,6 @@ const { about, meta, ui, hero } = await getContent(Astro.props.locale);
         <span class="eyelet" aria-hidden="true"></span>
         <p class="mt-6 text-2xl leading-tight font-semibold [font-stretch:118%]">{meta.siteName}</p>
         <p class="mt-2 font-mono text-[0.7rem] tracking-wide uppercase">{ui.role}</p>
-        <p class="mt-6 border-t border-ink/20 pt-4 text-sm leading-snug">{hero.subheading}</p>
       </div>
     </div>
 
