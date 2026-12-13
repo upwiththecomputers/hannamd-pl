@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T21:50:22+00:00",
+  "title": "Design System: Hanna Delgaldo",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Graphite Board",
+        "canonical": "oklch(18.7% 0.004 85)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#40403e",
+          "#5f5d5b",
+          "#81807d",
+          "#a5a4a2",
+          "#cbcac8",
+          "#efeeed"
+        ]
+      },
+      "board-raised": {
+        "role": "neutral",
+        "displayName": "Raised Board",
+        "canonical": "oklch(22.2% 0.006 92)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#41403d",
+          "#5f5d5a",
+          "#81807c",
+          "#a6a4a1",
+          "#cbcac8",
+          "#efeeec"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(92.9% 0.014 85)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#26241f",
+          "#433f39",
+          "#615d55",
+          "#848077",
+          "#a8a49c",
+          "#cdcac3",
+          "#f1eee8"
+        ]
+      },
+      "chalk-dim": {
+        "role": "neutral",
+        "displayName": "Dim Chalk",
+        "canonical": "oklch(74.7% 0.020 83)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#27241d",
+          "#443f36",
+          "#635d52",
+          "#867f74",
+          "#aaa499",
+          "#cfcac1",
+          "#f2eee6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(19.6% 0.012 92)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#252420",
+          "#41403a",
+          "#605d57",
+          "#828079",
+          "#a7a49e",
+          "#cccac5",
+          "#f0eee9"
+        ]
+      },
+      "brass": {
+        "role": "primary",
+        "displayName": "Brass",
+        "canonical": "oklch(73.1% 0.098 79)",
+        "tonalRamp": [
+          "#170700",
+          "#351f00",
+          "#563a00",
+          "#795715",
+          "#9e793b",
+          "#bf9f6b",
+          "#e2c69a",
+          "#ffebc6"
+        ]
+      },
+      "brass-bright": {
+        "role": "primary",
+        "displayName": "Bright Brass",
+        "canonical": "oklch(80.0% 0.092 81)",
+        "tonalRamp": [
+          "#160800",
+          "#332000",
+          "#533b04",
+          "#76581c",
+          "#9b7b40",
+          "#bda06e",
+          "#e0c79c",
+          "#ffecc8"
+        ]
+      },
+      "bone": {
+        "role": "material",
+        "displayName": "Bone Paper (01 Brief)",
+        "canonical": "oklch(88.8% 0.028 84)",
+        "tonalRamp": [
+          "#0e0b05",
+          "#28231a",
+          "#453f32",
+          "#655d4d",
+          "#887f6f",
+          "#aba495",
+          "#d0cabd",
+          "#f4eee3"
+        ]
+      },
+      "oxblood": {
+        "role": "material",
+        "displayName": "Oxblood Leather (02 Design)",
+        "canonical": "oklch(32.7% 0.090 19)",
+        "tonalRamp": [
+          "#1c0204",
+          "#3d1618",
+          "#602f31",
+          "#86494b",
+          "#ad6b6c",
+          "#cf9293",
+          "#f0bbbb",
+          "#ffe2e1"
+        ]
+      },
+      "navy": {
+        "role": "material",
+        "displayName": "Navy Nubuck (03 Sourcing)",
+        "canonical": "oklch(31.5% 0.048 258)",
+        "tonalRamp": [
+          "#050b17",
+          "#1a2434",
+          "#334054",
+          "#4e5f77",
+          "#70819c",
+          "#96a6be",
+          "#becce1",
+          "#e4efff"
+        ]
+      },
+      "sage": {
+        "role": "material",
+        "displayName": "Sage Suede (04 Sampling)",
+        "canonical": "oklch(61.9% 0.047 124)",
+        "tonalRamp": [
+          "#090d03",
+          "#212715",
+          "#3c432d",
+          "#596247",
+          "#7b8568",
+          "#a0a98f",
+          "#c6ceb8",
+          "#ebf2df"
+        ]
+      },
+      "mesh": {
+        "role": "material",
+        "displayName": "Black Mesh (05 Production)",
+        "canonical": "oklch(27.0% 0.006 135)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#232422",
+          "#3f403e",
+          "#5c5e5b",
+          "#7f817d",
+          "#a3a5a2",
+          "#c9cbc8",
+          "#edefed"
+        ]
+      },
+      "kraft": {
+        "role": "material",
+        "displayName": "Kraft Carton (06 Delivery)",
+        "canonical": "oklch(62.3% 0.078 71)",
+        "tonalRamp": [
+          "#160700",
+          "#341f02",
+          "#543a16",
+          "#77562d",
+          "#9c794e",
+          "#be9e79",
+          "#e1c5a5",
+          "#ffeacf"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "rgb(236 231 221 / 0.12)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#26241f",
+          "#433f39",
+          "#615d55",
+          "#848077",
+          "#a8a49c",
+          "#cdcac3",
+          "#f1eee8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, one sentence per balanced block."
+      },
+      "display-close": {
+        "displayName": "Display Close",
+        "purpose": "Contact heading on the kraft order card."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Process and Work section titles."
+      },
+      "headline-sm": {
+        "displayName": "Headline Small",
+        "purpose": "About and Skills section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Stage card titles and work item headings (1.5rem below md)."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "About pull quote."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs, text-wrap pretty."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Site name in header and footer, uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Martian Mono printed codes, uppercase, 0.7rem minimum."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 14px 30px -16px rgb(0 0 0 / 0.9)",
+        "purpose": "Stage, label, order, Skills and carousel cards."
+      },
+      {
+        "name": "fan-card",
+        "value": "0 18px 40px -18px rgb(0 0 0 / 0.9)",
+        "purpose": "Stage cards in the hero fan."
+      },
+      {
+        "name": "cover-card",
+        "value": "0 24px 60px -20px rgb(0 0 0 / 0.95)",
+        "purpose": "Front card of the fan."
+      },
+      {
+        "name": "brass-pill",
+        "value": "0 10px 24px -12px rgb(0 0 0 / 0.9)",
+        "purpose": "Primary mailto pill."
+      },
+      {
+        "name": "eyelet",
+        "value": "0 1px 2px rgb(0 0 0 / 0.5)",
+        "purpose": "Brass hardware on a surface."
+      },
+      {
+        "name": "window-inset",
+        "value": "inset 0 2px 10px rgb(0 0 0 / 0.8)",
+        "purpose": "Portrait window cut into the cover card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Fan opening and card lift."
+      },
+      {
+        "name": "fan-open",
+        "value": "1.3s ease-out-expo, delay 150ms + i * 70ms",
+        "purpose": "Stage cards rotate from 0deg to their angle on load; skipped under reduced motion."
+      },
+      {
+        "name": "fan-lift",
+        "value": "transform 0.5s ease-out-expo; translate(0.4rem, -0.9rem)",
+        "purpose": "Fan card hover/focus lift; skipped under reduced motion."
+      },
+      {
+        "name": "fan-step",
+        "value": "11deg below 640px, 7.5deg from 640px",
+        "purpose": "Rotation step per fan card."
+      },
+      {
+        "name": "color-transition",
+        "value": "150-200ms",
+        "purpose": "Pill, link and control colour changes."
+      },
+      {
+        "name": "indicator",
+        "value": "all 300ms",
+        "purpose": "Carousel indicator width and colour."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Brass Pill",
+      "kind": "button",
+      "refersTo": "button-brass",
+      "description": "Primary mailto action: brass fill, ink text, leading eyelet.",
+      "html": "<a class=\"ds-pill\" href=\"#\"><span class=\"ds-eyelet\" style=\"width:1.5rem;height:1.5rem\"></span>Write to me</a>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-eyelet{display:inline-block;width:1.05rem;height:1.05rem;border-radius:999px;flex-shrink:0;background:radial-gradient(circle,var(--color-board) 0 34%,#8c6a35 36%,var(--color-brass-bright) 52%,var(--color-brass) 68%,#6f5226 100%);box-shadow:0 1px 2px rgb(0 0 0 / 0.5);}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-pill{display:inline-flex;align-items:center;gap:0.75rem;min-height:48px;padding:12px 24px 12px 12px;border-radius:9999px;background:var(--color-brass);color:var(--color-ink);font-family:var(--font-sans);font-weight:600;text-decoration:none;box-shadow:0 10px 24px -12px rgb(0 0 0 / 0.9);transition:background-color 0.15s;}.ds-pill:hover{background:var(--color-brass-bright);}.ds-pill:active{background:var(--color-brass);}"
+    },
+    {
+      "name": "Brass Outline Pill",
+      "kind": "button",
+      "refersTo": "button-brass-outline",
+      "description": "Secondary contact action in the header.",
+      "html": "<div style=\"background:#141311;padding:16px\"><a class=\"ds-outline\" href=\"#\">Write to me</a></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-outline{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9999px;border:1px solid rgb(201 161 94 / 0.6);color:var(--color-brass-bright);font-family:var(--font-sans);font-size:0.875rem;font-weight:500;text-decoration:none;transition:background-color 0.15s,color 0.15s;}.ds-outline:hover,.ds-outline:active{background:var(--color-brass);color:var(--color-ink);}"
+    },
+    {
+      "name": "Carousel Control",
+      "kind": "button",
+      "refersTo": "carousel-control",
+      "description": "Previous/next circle for the footwear carousel.",
+      "html": "<div style=\"background:#141311;padding:16px;display:flex;gap:12px\"><button class=\"ds-ctl\" aria-label=\"Previous\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"20\" height=\"20\"><path d=\"M15 18l-6-6 6-6\"/></svg></button><button class=\"ds-ctl\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" width=\"20\" height=\"20\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-ctl{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:9999px;border:1px solid rgb(201 161 94 / 0.6);background:transparent;color:var(--color-brass-bright);cursor:pointer;transition:background-color 0.2s,color 0.2s;}.ds-ctl:hover,.ds-ctl:active{background:var(--color-brass);color:var(--color-ink);}.ds-ctl:disabled{opacity:0.3;}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Inline secondary link with a brass underline.",
+      "html": "<div style=\"background:#141311;padding:16px\"><a class=\"ds-link\" href=\"#\">See the whole cycle</a></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-link{color:var(--color-chalk);font-family:var(--font-sans);font-weight:500;text-decoration:underline;text-decoration-color:rgb(201 161 94 / 0.6);text-decoration-thickness:1px;text-underline-offset:0.22em;}.ds-link:hover,.ds-link:active{text-decoration-color:var(--color-brass);}"
+    },
+    {
+      "name": "Stage Card",
+      "kind": "card",
+      "refersTo": "stage-card",
+      "description": "Signature: one stage on its own stitched material, eyelet and mono code.",
+      "html": "<div class=\"ds-card ds-oxblood\"><div class=\"ds-meta ds-code\"><span class=\"ds-eyelet\"></span><span>02/06<br><span style=\"opacity:.8\">Full-grain leather</span></span></div><h3>Design Direction</h3><p>Trend, material and silhouette turned into a direction a factory can build.</p></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-eyelet{display:inline-block;width:1.05rem;height:1.05rem;border-radius:999px;flex-shrink:0;background:radial-gradient(circle,var(--color-board) 0 34%,#8c6a35 36%,var(--color-brass-bright) 52%,var(--color-brass) 68%,#6f5226 100%);box-shadow:0 1px 2px rgb(0 0 0 / 0.5);}.ds-card{position:relative;isolation:isolate;border-radius:14px;box-shadow:0 14px 30px -16px rgb(0 0 0 / 0.9);font-family:var(--font-sans);}.ds-card::after{content:'';position:absolute;inset:0.55rem;border:1px dashed currentColor;border-radius:calc(14px - 0.4rem);opacity:0.28;pointer-events:none;}.ds-code{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.025em;text-transform:uppercase;}.ds-oxblood{background:var(--color-oxblood);color:var(--color-chalk);padding:40px;display:grid;grid-template-columns:13rem 1fr;gap:12px 32px;align-items:center;}.ds-meta{display:flex;align-items:center;gap:1rem;grid-row:span 2;}.ds-oxblood h3{margin:0;font-size:2rem;line-height:1.25;font-weight:600;font-stretch:110%;}.ds-oxblood p{margin:0;font-size:1.125rem;line-height:1.625;}"
+    },
+    {
+      "name": "Material Swatches",
+      "kind": "custom",
+      "description": "The six stage materials in cycle order with their text colour.",
+      "html": "<div class=\"ds-row\"><div class=\"ds-sw\" style=\"background:#e3d9c6;color:#17150f\">01/06<br>Paper</div><div class=\"ds-sw\" style=\"background:#5a1d22;color:#ece7dd\">02/06<br>Leather</div><div class=\"ds-sw\" style=\"background:#22324a;color:#ece7dd\">03/06<br>Nubuck</div><div class=\"ds-sw\" style=\"background:#808b6c;color:#17150f\">04/06<br>Suede</div><div class=\"ds-sw ds-mesh\" style=\"color:#ece7dd\">05/06<br>Mesh</div><div class=\"ds-sw\" style=\"background:#a57f51;color:#17150f\">06/06<br>Carton</div></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-row{display:flex;gap:8px;background:var(--color-board);padding:16px;}.ds-sw{position:relative;width:96px;height:128px;border-radius:14px;padding:14px;font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.025em;text-transform:uppercase;box-shadow:0 14px 30px -16px rgb(0 0 0 / 0.9);}.ds-sw::after{content:'';position:absolute;inset:0.55rem;border:1px dashed currentColor;border-radius:calc(14px - 0.4rem);opacity:0.28;}.ds-mesh{background-color:#252724;background-image:radial-gradient(circle at 50% 50%,rgb(0 0 0 / 0.55) 0 1.4px,transparent 1.6px);background-size:6px 6px;}"
+    },
+    {
+      "name": "Cover Card",
+      "kind": "card",
+      "refersTo": "cover-card",
+      "description": "Front card of the fan: portrait window, name, mono role.",
+      "html": "<div class=\"ds-card ds-cover\"><div class=\"ds-window\"></div><div class=\"ds-cap\"><p class=\"ds-name\">Hanna Delgaldo</p><p class=\"ds-code\" style=\"color:#b3ac9f;margin:4px 0 0\">Footwear buyer</p></div></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-card{position:relative;isolation:isolate;border-radius:14px;box-shadow:0 14px 30px -16px rgb(0 0 0 / 0.9);font-family:var(--font-sans);}.ds-card::after{content:'';position:absolute;inset:0.55rem;border:1px dashed currentColor;border-radius:calc(14px - 0.4rem);opacity:0.28;pointer-events:none;}.ds-code{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.025em;text-transform:uppercase;}.ds-cover{width:260px;background:var(--color-board-raised);color:var(--color-chalk);padding:24px;box-shadow:0 24px 60px -20px rgb(0 0 0 / 0.95),0 0 0 1px var(--color-rule);}.ds-window{aspect-ratio:4/5;border-radius:8px;background:var(--color-board);box-shadow:inset 0 2px 10px rgb(0 0 0 / 0.8);}.ds-cap{padding:16px 0 0 36px;}.ds-name{margin:0;font-size:1.25rem;font-weight:600;line-height:1.25;font-stretch:118%;}"
+    },
+    {
+      "name": "Order Card",
+      "kind": "card",
+      "refersTo": "order-card",
+      "description": "Kraft carton card that closes the book with contact details.",
+      "html": "<div class=\"ds-card ds-kraft\"><span class=\"ds-eyelet\"></span><h2>Let's build your collection.</h2><p class=\"ds-code\" style=\"margin:32px 0 8px\">Email</p><a href=\"#\">hello@example.com</a></div>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-eyelet{display:inline-block;width:1.05rem;height:1.05rem;border-radius:999px;flex-shrink:0;background:radial-gradient(circle,var(--color-board) 0 34%,#8c6a35 36%,var(--color-brass-bright) 52%,var(--color-brass) 68%,#6f5226 100%);box-shadow:0 1px 2px rgb(0 0 0 / 0.5);}.ds-card{position:relative;isolation:isolate;border-radius:14px;box-shadow:0 14px 30px -16px rgb(0 0 0 / 0.9);font-family:var(--font-sans);}.ds-card::after{content:'';position:absolute;inset:0.55rem;border:1px dashed currentColor;border-radius:calc(14px - 0.4rem);opacity:0.28;pointer-events:none;}.ds-code{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.025em;text-transform:uppercase;}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-kraft{background-color:var(--color-kraft);background-image:repeating-linear-gradient(0deg,rgb(23 21 15 / 0.05) 0 1px,transparent 1px 5px);color:var(--color-ink);padding:56px;}.ds-kraft h2{margin:32px 0 0;font-size:3rem;line-height:0.95;font-weight:500;letter-spacing:-0.025em;font-stretch:112%;}.ds-kraft a{color:var(--color-ink);font-size:1.5rem;font-weight:600;text-decoration:underline;text-decoration-color:rgb(23 21 15 / 0.4);text-underline-offset:0.22em;}.ds-kraft a:hover{text-decoration-color:var(--color-ink);}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "description": "Sticky board header: eyelet wordmark, mono PL/EN, brass outline pill.",
+      "html": "<header class=\"ds-hdr\"><a class=\"ds-wm\" href=\"#\"><span class=\"ds-eyelet\"></span>Hanna Delgaldo</a><nav class=\"ds-lang\"><a href=\"#\" aria-current=\"page\">PL</a><span class=\"ds-sep\"></span><a href=\"#\">EN</a></nav></header>",
+      "css": ":host{--color-board:#141311;--color-board-raised:#1c1b18;--color-chalk:#ece7dd;--color-chalk-dim:#b3ac9f;--color-ink:#17150f;--color-rule:rgb(236 231 221 / 0.12);--color-brass:#c9a15e;--color-brass-bright:#dcb878;--color-bone:#e3d9c6;--color-oxblood:#5a1d22;--color-navy:#22324a;--color-sage:#808b6c;--color-mesh:#252724;--color-kraft:#a57f51;--font-sans:'Archivo',system-ui,sans-serif;--font-mono:'Martian Mono',ui-monospace,monospace;--ease-out-expo:cubic-bezier(0.16,1,0.3,1);}.ds-eyelet{display:inline-block;width:1.05rem;height:1.05rem;border-radius:999px;flex-shrink:0;background:radial-gradient(circle,var(--color-board) 0 34%,#8c6a35 36%,var(--color-brass-bright) 52%,var(--color-brass) 68%,#6f5226 100%);box-shadow:0 1px 2px rgb(0 0 0 / 0.5);}:focus-visible{outline:2px solid var(--color-brass-bright);outline-offset:3px;}.ds-hdr{display:flex;align-items:center;justify-content:space-between;height:4rem;padding:0 2rem;background:rgb(20 19 17 / 0.85);border-bottom:1px solid var(--color-rule);backdrop-filter:blur(12px);}.ds-wm{display:flex;align-items:center;gap:0.75rem;color:var(--color-chalk);text-decoration:none;font-family:var(--font-sans);font-size:0.8rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;font-stretch:125%;}.ds-lang{display:flex;align-items:center;font-family:var(--font-mono);font-size:0.75rem;}.ds-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--color-chalk-dim);text-decoration:none;}.ds-lang a[aria-current],.ds-lang a:hover{color:var(--color-chalk);}.ds-sep{width:1px;height:1rem;background:var(--color-rule);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Swatch Book",
+    "overview": "One person carries a shoe from brief to delivered carton, so the site is her swatch book: six stage cards cut from six real materials, bound on one brass rivet and laid on a dark graphite mount board. Every surface is a physical thing a buyer would hold at a factory table: paper, leather, nubuck, suede, mesh, carton, and the metal hardware that binds them. The page reads as the cycle itself, fanned in one hand in the first viewport and opened card by card below.\n\nThe board is quiet and dark so the materials carry all the colour. Brass is hardware, never light: it binds, it marks the action, it never glows. Type is a single grotesk family stretched wide for headlines and printed small in a mono face for material codes, the way a tag or tech-pack would be labelled.\n\nThis world replaces an earlier light theme with serif display and a monogram; none of it carries forward. It also refuses the category default of a moody fashion portfolio with an italic serif hero and kicker-over-heading sections.",
+    "keyCharacteristics": [
+      "Graphite mount board ground (#141311) with a faint fibre grain over the whole page.",
+      "Six material fields, each owning one stage of the cycle, each with its own CSS texture.",
+      "Brass eyelets and one brass rivet as the only hardware; brass pills for actions.",
+      "Dashed stitch line inset 0.55rem inside every card.",
+      "Archivo variable, wide (wdth 104 to 125) for display, plain for body; Martian Mono for printed codes.",
+      "Soft, dark, downward card shadows; no glow anywhere."
+    ],
+    "rules": [
+      {
+        "name": "The One Stage, One Material Rule",
+        "body": "Each of the six materials owns exactly one stage, assigned by index through `materialOf(i)` in cycle order. A material appears outside its stage only as a label card that echoes that stage's meaning: bone paper as the profile label in About (the brief sheet), kraft as the order card that closes the book in Contact (the delivery carton). Skills and photo frames sit on stitched raised board, never on a stage material.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Is Metal Rule",
+        "body": "Brass is rendered as a turned metal (radial gradient from dark rim through a bright band) and casts only a dark, downward shadow. No brass glow, no brass box-shadow colour, no brass gradient text.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "Headings stand alone. No eyebrow, kicker or small label above a section heading; a subtitle, when present, sits beside or below it in dim chalk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Code Floor Rule",
+        "body": "Mono labels never go below 0.7rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dark Shadow Rule",
+        "body": "Every shadow is black with a negative spread or a tight 1 to 2px offset. A coloured or glowing shadow does not exist in this world.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give each stage exactly one material through `materialOf(i)`, in cycle order bone, oxblood, navy, sage, mesh, kraft.",
+      "**Do** set ink (#17150f) on bone, sage, kraft and brass, and chalk (#ece7dd) on oxblood, navy, mesh and board.",
+      "**Do** put the dashed stitch (1px, currentColor, 28%, inset 0.55rem) on every card that is a sewn or bound object.",
+      "**Do** use brass only as hardware and action: eyelets, rivet, pills, controls, selected indicator, focus ring.",
+      "**Do** keep every shadow black and downward (card rest `0 14px 30px -16px rgb(0 0 0 / 0.9)`).",
+      "**Do** set the hero headline one sentence per balanced block.",
+      "**Do** keep mono labels at 0.7rem or larger, uppercase, tracking 0.025em.",
+      "**Do** widen the fan step on phones (11deg) and condense the stage names (wdth 70) instead of shrinking the fan."
+    ],
+    "donts": [
+      "**Don't** put a kicker, eyebrow or small label above a section heading.",
+      "**Don't** give brass a glow, a coloured shadow or a gradient-text treatment.",
+      "**Don't** reuse a stage material for an unrelated block; Skills and photo frames sit on raised board.",
+      "**Don't** add a second type family; Archivo width and Martian Mono cover every role.",
+      "**Don't** bring back the earlier light theme, serif display faces or the HMD monogram.",
+      "**Don't** use an italic serif hero or the moody fashion-portfolio look.",
+      "**Don't** animate the fan or lift cards when the visitor prefers reduced motion."
+    ]
+  }
+}
