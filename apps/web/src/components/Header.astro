@@ -1,4 +1,5 @@
 ---
+import { Separator } from "@ui-sdk/react/separator";
 import { getContent, localePath, locales, type Locale } from "@/lib/i18n";
 
 interface Props {
@@ -16,37 +17,27 @@ const { ui } = await getContent(locale);
     >
       HMD
     </a>
-    <nav aria-label={ui.languageNav}>
-      <ul class="flex items-center gap-1 text-sm font-sans font-medium">
-        {
-          locales.map((l, i) => (
-            <>
-              {i > 0 && (
-                <li class="text-muted-foreground/50 select-none" aria-hidden="true">
-                  |
-                </li>
-              )}
-              <li>
-                <a
-                  href={localePath(l)}
-                  hreflang={l}
-                  lang={l}
-                  aria-label={ui.switchTo[l]}
-                  aria-current={l === locale ? "page" : undefined}
-                  class:list={[
-                    "inline-block px-2 py-1 rounded uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    l === locale
-                      ? "text-mist-200 font-semibold"
-                      : "text-muted-foreground hover:text-foreground",
-                  ]}
-                >
-                  {l}
-                </a>
-              </li>
-            </>
-          ))
-        }
-      </ul>
+    <nav aria-label={ui.languageNav} class="flex items-center text-sm font-sans font-medium">
+      {
+        locales.map((l, i) => (
+          <>
+            {i > 0 && <Separator orientation="vertical" decorative className="mx-1 h-4 w-px bg-mist-500/40" />}
+            <a
+              href={localePath(l)}
+              hreflang={l}
+              lang={l}
+              aria-current={l === locale ? "page" : undefined}
+              class:list={[
+                "inline-flex min-h-11 min-w-11 items-center justify-center rounded uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                l === locale ? "text-mist-200 font-semibold" : "text-muted-foreground hover:text-foreground",
+              ]}
+            >
+              {l}
+              <span class="sr-only"> – {ui.switchTo[l]}</span>
+            </a>
+          </>
+        ))
+      }
     </nav>
   </div>
 </header>

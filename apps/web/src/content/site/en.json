@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Hanna Mikulska-Delgaldo",
-    "title": "Hanna Mikulska-Delgaldo | Footwear Buyer",
+    "siteName": "Hanna Delgaldo",
+    "title": "Hanna Delgaldo | Footwear Buyer",
     "description": "Fashion industry expert with 5 years of experience as a footwear buyer. Managing production from design to delivery."
   },
   "ui": {
@@ -11,7 +11,13 @@
       "pl": "Przełącz na polski",
       "en": "Switch to English"
     },
-    "opensNewTab": "(opens in new tab)"
+    "opensNewTab": "(opens in new tab)",
+    "carousel": {
+      "label": "Footwear photos",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "choose": "Choose a page"
+    }
   },
   "hero": {
     "heading": "Footwear Production. From Design to Delivery.",
@@ -20,7 +26,7 @@
   },
   "about": {
     "title": "About me",
-    "pullQuote": "I am Hanna Mikulska-Delgaldo, a footwear buyer with over 5 years of experience in the fashion industry. I specialise in managing the full product lifecycle — from the initial design brief, through supplier sourcing and production oversight, to the on-time delivery of collections.",
+    "pullQuote": "I am Hanna Delgaldo, a footwear buyer with over 5 years of experience in the fashion industry. I specialise in managing the full product lifecycle — from the initial design brief, through supplier sourcing and production oversight, to the on-time delivery of collections.",
     "paragraphs": [
       "I have worked with factories in Poland, Eastern Europe, and Asia, building lasting relationships grounded in quality, reliability, and mutual trust. I understand both the creative side — trends, materials, design — and the operational one: negotiations, production schedules, and quality control.",
       "I believe a great buyer is not just a negotiator — they are a strategist who bridges a brand's vision with market realities."

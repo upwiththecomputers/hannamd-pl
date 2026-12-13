@@ -1,12 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import type { Locale } from "@/lib/i18n";
-import { getContent } from "@/lib/i18n";
+import { getContent, pictureProps } from "@/lib/i18n";
 
 interface Props {
   locale: Locale;
 }
-const { hero } = await getContent(Astro.props.locale);
+const { hero, meta } = await getContent(Astro.props.locale);
 ---
 
 <div class="flex items-center justify-center px-4 sm:px-8 py-10 md:py-16">
@@ -46,8 +46,8 @@ const { hero } = await getContent(Astro.props.locale);
           <div class="order-1 md:order-2 md:w-1/2 animate-reveal-up" style="animation-delay: 200ms">
             <div class="relative aspect-square w-full">
               <Image
-                src={hero.image}
-                alt={hero.imageAlt ?? "Hanna Mikulska-Delgaldo"}
+                {...pictureProps(hero.image)}
+                alt={hero.imageAlt ?? meta.siteName}
                 widths={[480, 768, 1200]}
                 sizes="(max-width: 768px) 100vw, 50vw"
                 loading="eager"

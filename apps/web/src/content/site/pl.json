@@ -1,7 +1,7 @@
 {
   "meta": {
-    "siteName": "Hanna Mikulska-Delgaldo",
-    "title": "Hanna Mikulska-Delgaldo | Kupiec obuwia",
+    "siteName": "Hanna Delgaldo",
+    "title": "Hanna Delgaldo | Kupiec obuwia",
     "description": "Ekspert branży fashion z 5-letnim doświadczeniem jako kupiec obuwia. Zarządzanie produkcją od projektu do dostawy."
   },
   "ui": {
@@ -11,7 +11,13 @@
       "pl": "Przełącz na polski",
       "en": "Switch to English"
     },
-    "opensNewTab": "(otwiera się w nowej karcie)"
+    "opensNewTab": "(otwiera się w nowej karcie)",
+    "carousel": {
+      "label": "Zdjęcia obuwia",
+      "previous": "Poprzednie zdjęcie",
+      "next": "Następne zdjęcie",
+      "choose": "Wybierz stronę"
+    }
   },
   "hero": {
     "heading": "Produkcja obuwia. Od projektu do dostawy.",
@@ -20,7 +26,7 @@
   },
   "about": {
     "title": "O mnie",
-    "pullQuote": "Jestem Hanna Mikulska-Delgaldo, kupcową obuwia z ponad 5-letnim doświadczeniem w branży fashion. Specjalizuję się w zarządzaniu cyklem życia produktu – od pierwszego briefu projektowego, przez pozyskanie dostawców i nadzór nad produkcją, aż po terminową dostawę kolekcji.",
+    "pullQuote": "Jestem Hanna Delgaldo, kupcową obuwia z ponad 5-letnim doświadczeniem w branży fashion. Specjalizuję się w zarządzaniu cyklem życia produktu – od pierwszego briefu projektowego, przez pozyskanie dostawców i nadzór nad produkcją, aż po terminową dostawę kolekcji.",
     "paragraphs": [
       "Pracowałam z fabrykami w Polsce, Europie Wschodniej i Azji, budując trwałe relacje oparte na jakości, terminowości i wzajemnym zaufaniu. Rozumiem zarówno stronę kreatywną – trendy, materiałoznawstwo, design – jak i operacyjną: negocjacje, harmonogramy produkcji i kontrolę jakości.",
       "Wierzę, że dobry kupiec to nie tylko negocjator – to strateg, który łączy wizję marki z realiami rynku."

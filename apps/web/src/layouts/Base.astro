@@ -3,7 +3,7 @@ import "@/styles/global.css";
 import { getImage } from "astro:assets";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import Header from "@/components/Header.astro";
-import { getContent, localePath, type Locale } from "@/lib/i18n";
+import { getContent, localePath, pictureProps, type Locale } from "@/lib/i18n";
 import interLatin from "@/fonts/inter-latin-standard-normal.woff2?url";
 import loraLatin from "@/fonts/lora-latin-wght-normal.woff2?url";
 
@@ -16,7 +16,7 @@ const { meta, ui } = await getContent(locale);
 const site = Astro.site ?? new URL("https://hannamd.pl");
 const canonical = new URL(localePath(locale), site).href;
 const ogImage = meta.ogImage
-  ? new URL((await getImage({ src: meta.ogImage, width: 1200, height: 630 })).src, site).href
+  ? new URL((await getImage({ ...pictureProps(meta.ogImage), width: 1200, height: 630, fit: "cover" })).src, site).href
   : undefined;
 ---
 

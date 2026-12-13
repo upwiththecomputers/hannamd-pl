@@ -1,12 +1,27 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import SectionLabel from "./SectionLabel.astro";
-import { getContent, pad, type Locale } from "@/lib/i18n";
+import FootwearCarousel, { type Slide } from "./FootwearCarousel";
+import { getContent, pad, pictureProps, type Locale } from "@/lib/i18n";
 
 interface Props {
   locale: Locale;
 }
-const { work } = await getContent(Astro.props.locale);
+const { work, ui } = await getContent(Astro.props.locale);
+
+// Optimise each photo here; the React carousel only receives URLs.
+const slides: Slide[] = await Promise.all(
+  work.images.map(async ({ src, alt }) => {
+    const img = await getImage({ ...pictureProps(src), widths: [400, 800, 1200], format: "webp" });
+    return {
+      src: img.src,
+      srcSet: img.srcSet.attribute,
+      width: Number(img.attributes.width),
+      height: Number(img.attributes.height),
+      alt,
+    };
+  }),
+);
 ---
 
 <section id="work" class="reveal py-16 md:py-24 border-t border-mist-500/10">
@@ -18,26 +33,9 @@ const { work } = await getContent(Astro.props.locale);
   </div>
 
   {
-    work.images.length > 0 && (
-      <div data-carousel class="mb-16 relative">
-        <div class="sticky top-0 h-screen overflow-hidden flex items-center">
-          <ul data-track class="flex gap-6 md:gap-10 will-change-transform">
-            {work.images.map((img) => (
-              <li class="shrink-0 w-screen md:w-[85vw] lg:w-[80vw]">
-                <div class="relative aspect-square px-8 sm:px-16 md:px-20 max-h-[85vh]">
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    widths={[400, 800, 1200]}
-                    sizes="(max-width: 768px) 100vw, 85vw"
-                    class="size-full object-contain"
-                  />
-                </div>
-                <div class="w-3/5 mx-auto h-3 rounded-full bg-mist-500/10 blur-lg -mt-6" aria-hidden="true" />
-              </li>
-            ))}
-          </ul>
-        </div>
+    slides.length > 0 && (
+      <div class="px-4 sm:px-8 max-w-6xl mx-auto mb-16">
+        <FootwearCarousel client:visible slides={slides} labels={ui.carousel} />
       </div>
     )
   }
@@ -66,29 +64,3 @@ const { work } = await getContent(Astro.props.locale);
     )
   }
 </section>
-
-<script>
-  // Scroll-driven horizontal carousel: vertical scroll translates the track.
-  for (const outer of document.querySelectorAll<HTMLElement>("[data-carousel]")) {
-    const track = outer.querySelector<HTMLElement>("[data-track]");
-    if (!track) continue;
-
-    const update = () => {
-      outer.style.height = `${innerHeight + Math.max(0, track.scrollWidth - innerWidth)}px`;
-    };
-    const onScroll = () => {
-      const scrolledInto = -outer.getBoundingClientRect().top;
-      const max = track.scrollWidth - innerWidth;
-      const x = Math.min(Math.max(0, scrolledInto), max);
-      track.style.transform = `translateX(${-x}px)`;
-    };
-
-    update();
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", () => {
-      update();
-      onScroll();
-    }, { passive: true });
-  }
-</script>

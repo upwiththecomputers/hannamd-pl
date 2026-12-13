@@ -1,4 +1,5 @@
 ---
+import { Separator } from "@ui-sdk/react/separator";
 import SectionLabel from "./SectionLabel.astro";
 import { getContent, type Locale } from "@/lib/i18n";
 
@@ -50,7 +51,8 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <footer class="max-w-6xl mx-auto mt-20 pt-8 border-t border-mist-500/10 flex items-center justify-between gap-4">
+  <Separator className="max-w-6xl mx-auto mt-20 h-px bg-mist-500/10" />
+  <footer class="max-w-6xl mx-auto pt-8 flex items-center justify-between gap-4">
     <p class="font-heading italic text-sm text-mist-500/70">{meta.siteName}</p>
     <p class="font-mono text-xs text-muted-foreground/70">© {year}</p>
   </footer>

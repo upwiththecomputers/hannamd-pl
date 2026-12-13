@@ -1,36 +1,31 @@
 # hannamd.pl
 
-Portfolio site for Hanna Mikulska-Delgaldo, built with [Astro](https://astro.build) and Tailwind CSS. Static output, deployed on Vercel.
+Portfolio site for Hanna Delgaldo. **Astro** (static) + **React** islands + **Sanity** CMS, deployed on Vercel.
+
+```
+apps/web     Astro site (Tailwind v4, @astrojs/react, @sanity/astro, @ui-sdk/react)
+apps/studio  Sanity Studio: where the content is edited
+```
 
 ## Getting started
 
 ```bash
 bun install
-bun run dev      # http://localhost:4321
-bun run build    # type-check + static build to apps/web/dist
+bun run dev      # site on http://localhost:4321, Studio on http://localhost:3333
+bun run build
 ```
 
 ## Editing content
 
-All page copy lives in two files, one per language:
+Edit everything in **Sanity Studio** (`apps/studio`, or the deployed Studio from `bun run --cwd apps/studio deploy`). Each text field has a Polish and an English value; `/` shows Polish, `/en/` English.
 
-- `apps/web/src/content/site/pl.json` → `/`
-- `apps/web/src/content/site/en.json` → `/en/`
+The site fetches Sanity **once per build** (`apps/web/src/content.config.ts`), so a published change appears after the next deploy. To make publishing redeploy automatically:
 
-The shape is validated at build time by `apps/web/src/content.config.ts`, so a missing field or a typo in a key fails the build instead of shipping a blank section.
+1. Vercel → Project → Settings → Git → **Deploy Hooks**: create a hook for `main`, copy the URL.
+2. sanity.io/manage → project → API → **Webhooks**: add that URL, trigger on create/update/delete.
 
-Images go in `apps/web/src/assets/` and are referenced from the JSON with a relative path (e.g. `"../../assets/footwear/01-fuzzy-slippers.png"`). Astro resizes and converts them to WebP at build time.
+`apps/web/src/content/site/{pl,en}.json` holds interface strings that aren't in Sanity (skip link, carousel button labels) and a fallback copy of the content. Any field left empty in Sanity uses the fallback. If Sanity can't be reached, Vercel and CI builds fail instead of shipping stale copy; local builds warn and use the fallback.
 
-- **Hero photo:** add `"image"` and `"imageAlt"` to the `hero` object.
-- **Social share image:** add `"ogImage"` to the `meta` object.
+## UI components
 
-## Layout
-
-```
-apps/web/
-  src/content/site/   page copy (pl.json, en.json)
-  src/components/     one .astro file per section
-  src/layouts/        <head>, SEO and the scroll-reveal script
-  src/styles/         Tailwind theme, fonts
-.claude/skills/       Impeccable (design audit/polish) and ui-sdk (Vercel) agent skills
-```
+Interactive parts use [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react`): the footwear **Carousel** (a React island hydrated when it scrolls into view) and **Separator**. Agent skills for ui-sdk and [Impeccable](https://impeccable.style) live in `.claude/skills/`.

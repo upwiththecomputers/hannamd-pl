@@ -12,3 +12,9 @@ export async function getContent(locale: Locale) {
 }
 
 export const pad = (i: number) => String(i + 1).padStart(2, "0");
+
+type Picture = ImageMetadata | { src: string; width: number; height: number };
+
+/** Props for <Image> from either a local asset or a Sanity CDN image. */
+export const pictureProps = (p: Picture) =>
+  "format" in p ? { src: p } : { src: p.src, width: p.width, height: p.height };
